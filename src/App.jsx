@@ -49,11 +49,11 @@ export default function App() {
         </div>
         <div className="stats">
           <div className="stat-card">
-            <span>🐶 남편</span>
+            <span>🐶 보상</span>
             <strong>650,000원</strong>
           </div>
           <div className="stat-card">
-            <span>🐱 아내</span>
+            <span>🐱 호야</span>
             <strong>450,000원</strong>
           </div>
           <div className="stat-card">
