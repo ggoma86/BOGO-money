@@ -1,0 +1,294 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap');
+
+:root {
+  font-family: 'Noto Sans KR', sans-serif;
+  color: #405747;
+  background: #f3f8ef;
+  font-synthesis: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: #f3f8ef;
+}
+
+.app {
+  max-width: 720px;
+  margin: auto;
+  padding: 25px 20px 45px;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 25px;
+}
+
+.logo {
+  font-family: 'Jua', sans-serif;
+  font-size: 25px;
+  color: #5d8b69;
+}
+
+.top p {
+  margin: 5px 0 0;
+  font-size: 13px;
+  color: #8a9e8a;
+}
+
+.profile {
+  background: white;
+  padding: 12px;
+  border-radius: 20px;
+  font-size: 22px;
+  box-shadow: 0 4px 15px #78987918;
+}
+
+.welcome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #e5f1df;
+  padding: 25px;
+  border-radius: 25px;
+  margin-bottom: 18px;
+}
+
+.welcome span {
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: #85a58b;
+}
+
+.welcome h1 {
+  font-family: 'Jua', sans-serif;
+  font-size: 27px;
+  line-height: 1.4;
+  margin: 12px 0;
+  color: #52785b;
+}
+
+.welcome p {
+  font-size: 12px;
+  color: #78917a;
+}
+
+.characters {
+  font-size: 47px;
+  white-space: nowrap;
+}
+
+.balance {
+  background: white;
+  border-radius: 25px;
+  padding: 25px;
+  box-shadow: 0 5px 20px #78987912;
+}
+
+.balance p {
+  color: #829984;
+  font-size: 13px;
+}
+
+.balance h2 {
+  font-family: 'Jua', sans-serif;
+  color: #527d5b;
+  font-size: 32px;
+  margin: 10px 0 25px;
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.summary div {
+  background: #f3f8ef;
+  padding: 14px;
+  border-radius: 16px;
+}
+
+.summary span,
+.summary strong {
+  display: block;
+}
+
+.summary span {
+  font-size: 11px;
+  margin-bottom: 8px;
+  color: #879b87;
+}
+
+.summary strong {
+  font-size: 15px;
+}
+
+.section {
+  margin-top: 28px;
+}
+
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.section-title h3,
+.goal h3 {
+  font-family: 'Jua', sans-serif;
+  font-size: 19px;
+  margin: 0;
+}
+
+.section-title span {
+  font-size: 12px;
+  color: #91a591;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.stat-card {
+  background: #fff;
+  padding: 15px 10px;
+  border-radius: 18px;
+  text-align: center;
+}
+
+.stat-card span,
+.stat-card strong {
+  display: block;
+}
+
+.stat-card span {
+  font-size: 12px;
+  margin-bottom: 9px;
+}
+
+.stat-card strong {
+  font-size: 12px;
+}
+
+.transactions {
+  background: white;
+  border-radius: 22px;
+  padding: 8px 17px;
+}
+
+.transaction {
+  display: flex;
+  align-items: center;
+  padding: 15px 0;
+  border-bottom: 1px solid #f0f4ec;
+  gap: 12px;
+}
+
+.transaction:last-child {
+  border: none;
+}
+
+.expense-icon {
+  background: #f2f7ed;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  font-size: 21px;
+}
+
+.expense-info {
+  flex: 1;
+}
+
+.expense-info strong,
+.expense-info span {
+  display: block;
+}
+
+.expense-info strong {
+  font-size: 13px;
+}
+
+.expense-info span {
+  font-size: 11px;
+  color: #9aaa99;
+  margin-top: 5px;
+}
+
+.amount {
+  font-size: 13px;
+}
+
+.goal {
+  margin-top: 25px;
+  background: #fff5d9;
+  border-radius: 22px;
+  padding: 22px;
+}
+
+.goal p,
+.goal span {
+  font-size: 12px;
+  color: #a28c59;
+}
+
+.progress {
+  background: #e9dfbd;
+  height: 10px;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 15px 0 8px;
+}
+
+.progress div {
+  width: 65%;
+  height: 100%;
+  background: #a9c99c;
+  border-radius: 20px;
+}
+
+footer {
+  text-align: center;
+  color: #9aaa99;
+  font-size: 11px;
+  margin-top: 30px;
+}
+
+@media (max-width: 420px) {
+  .app {
+    padding: 18px 14px 35px;
+  }
+
+  .welcome {
+    padding: 20px 15px;
+  }
+
+  .welcome h1 {
+    font-size: 23px;
+  }
+
+  .characters {
+    font-size: 34px;
+  }
+
+  .balance h2 {
+    font-size: 27px;
+  }
+
+  .stat-card strong {
+    font-size: 10px;
+  }
+}
