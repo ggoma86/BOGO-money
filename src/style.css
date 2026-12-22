@@ -1,0 +1,323 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Noto Sans KR', sans-serif;
+  background: #eff8ed;
+  color: #35483b;
+}
+
+.app {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 28px 22px 40px;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+.logo {
+  font-family: 'Jua', sans-serif;
+  font-size: 27px;
+  color: #507b5b;
+}
+
+.top p {
+  font-size: 12px;
+  color: #8a9c8b;
+  margin-top: 5px;
+}
+
+.profile {
+  background: white;
+  border-radius: 30px;
+  padding: 12px 16px;
+  font-size: 23px;
+  box-shadow: 0 4px 12px #b9cfb522;
+}
+
+.welcome {
+  background: #dcefdc;
+  border-radius: 28px;
+  padding: 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.welcome span {
+  font-size: 11px;
+  font-weight: 700;
+  color: #729879;
+  letter-spacing: 1px;
+}
+
+.welcome h1 {
+  font-family: 'Jua', sans-serif;
+  font-size: 34px;
+  line-height: 1.4;
+  margin: 13px 0;
+  color: #41694b;
+}
+
+.welcome p {
+  font-size: 13px;
+  color: #718a75;
+}
+
+.characters {
+  font-size: 55px;
+  white-space: nowrap;
+}
+
+.balance {
+  background: #fff;
+  border-radius: 28px;
+  padding: 27px;
+  box-shadow: 0 5px 20px #b9cfb522;
+  margin-bottom: 28px;
+}
+
+.balance > p {
+  font-size: 14px;
+  color: #839987;
+}
+
+.balance h2 {
+  font-family: 'Jua', sans-serif;
+  font-size: 36px;
+  color: #4e8058;
+  margin: 12px 0 25px;
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.summary div {
+  background: #f5f9f2;
+  border-radius: 16px;
+  padding: 15px;
+}
+
+.summary span,
+.summary strong {
+  display: block;
+}
+
+.summary span {
+  font-size: 12px;
+  color: #8a9c8b;
+  margin-bottom: 8px;
+}
+
+.summary strong {
+  font-size: 15px;
+  color: #506b55;
+}
+
+.section {
+  margin-bottom: 28px;
+}
+
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.section-title h3,
+.goal h3 {
+  font-family: 'Jua', sans-serif;
+  font-size: 20px;
+  color: #4b6d51;
+}
+
+.section-title span {
+  font-size: 12px;
+  color: #91a18f;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.stat-card {
+  background: white;
+  padding: 18px 10px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 4px 12px #b9cfb522;
+}
+
+.stat-card span,
+.stat-card strong {
+  display: block;
+}
+
+.stat-card span {
+  font-size: 12px;
+  margin-bottom: 10px;
+  color: #819583;
+}
+
+.stat-card strong {
+  font-size: 14px;
+  color: #4e7054;
+}
+
+.transactions {
+  background: white;
+  border-radius: 24px;
+  padding: 8px 20px;
+  box-shadow: 0 4px 12px #b9cfb522;
+}
+
+.transaction {
+  display: flex;
+  align-items: center;
+  padding: 16px 0;
+  border-bottom: 1px solid #f0f4ed;
+}
+
+.transaction:last-child {
+  border-bottom: none;
+}
+
+.expense-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 15px;
+  background: #f1f7ed;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 21px;
+  margin-right: 13px;
+}
+
+.expense-info {
+  flex: 1;
+}
+
+.expense-info strong,
+.expense-info span {
+  display: block;
+}
+
+.expense-info strong {
+  font-size: 14px;
+  margin-bottom: 5px;
+}
+
+.expense-info span {
+  font-size: 11px;
+  color: #9aaa9a;
+}
+
+.amount {
+  font-size: 14px;
+  color: #d58b79;
+}
+
+.goal {
+  background: #fff4cf;
+  border-radius: 25px;
+  padding: 25px;
+  margin-bottom: 28px;
+}
+
+.goal h3 {
+  color: #947c43;
+}
+
+.goal p {
+  font-size: 13px;
+  color: #a28e5c;
+  margin: 10px 0 18px;
+}
+
+.progress {
+  height: 11px;
+  background: #f4e7b7;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.progress div {
+  width: 65%;
+  height: 100%;
+  background: #a8c99a;
+  border-radius: 20px;
+}
+
+.goal > span {
+  font-size: 12px;
+  color: #927d4a;
+}
+
+footer {
+  text-align: center;
+  font-size: 12px;
+  color: #91a18f;
+  padding: 15px 0;
+}
+
+@media (max-width: 480px) {
+  .app {
+    padding: 20px 15px 30px;
+  }
+
+  .welcome {
+    padding: 23px 18px;
+  }
+
+  .welcome h1 {
+    font-size: 27px;
+  }
+
+  .characters {
+    font-size: 37px;
+  }
+
+  .balance {
+    padding: 22px;
+  }
+
+  .balance h2 {
+    font-size: 29px;
+  }
+
+  .stats {
+    gap: 7px;
+  }
+
+  .stat-card {
+    padding: 15px 5px;
+  }
+
+  .stat-card strong {
+    font-size: 12px;
+  }
+
+  .summary strong {
+    font-size: 13px;
+  }
+}
