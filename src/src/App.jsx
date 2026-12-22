@@ -1,0 +1,100 @@
+
+import React from 'react';
+
+export default function App() {
+  const expenses = [
+    { icon: '☕', name: '카페 데이트', person: '🐶 남편', amount: 15000 },
+    { icon: '🛒', name: '장보기', person: '🐾 공동', amount: 48000 },
+    { icon: '🛍️', name: '쇼핑', person: '🐱 아내', amount: 30000 },
+    { icon: '🚗', name: '주유비', person: '🐶 남편', amount: 60000 },
+  ];
+
+  return (
+    <div className="app">
+      <header className="top">
+        <div>
+          <span className="logo">🐾 BOGO MONEY</span>
+          <p>우리의 작은 부자 생활 💚</p>
+        </div>
+        <div className="profile">🐶 🐱</div>
+      </header>
+
+      <section className="welcome">
+        <div>
+          <span>WELCOME TO OUR HOME 🏡</span>
+          <h1>오늘도 알뜰하게,<br />행복하게! 💚</h1>
+          <p>우리 부부의 소중한 돈 관리</p>
+        </div>
+        <div className="characters">🐶💕🐱</div>
+      </section>
+
+      <section className="balance">
+        <p>💰 이번 달 남은 예산</p>
+        <h2>3,250,000원</h2>
+        <div className="summary">
+          <div>
+            <span>🌷 이번 달 수입</span>
+            <strong>5,000,000원</strong>
+          </div>
+          <div>
+            <span>🛍️ 이번 달 지출</span>
+            <strong>1,750,000원</strong>
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="section-title">
+          <h3>📊 이번 달 소비 현황</h3>
+          <span>12월</span>
+        </div>
+        <div className="stats">
+          <div className="stat-card">
+            <span>🐶 남편</span>
+            <strong>650,000원</strong>
+          </div>
+          <div className="stat-card">
+            <span>🐱 아내</span>
+            <strong>450,000원</strong>
+          </div>
+          <div className="stat-card">
+            <span>🐾 공동</span>
+            <strong>650,000원</strong>
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="section-title">
+          <h3>🐾 최근 거래내역</h3>
+          <span>전체 보기 ›</span>
+        </div>
+        <div className="transactions">
+          {expenses.map((item, index) => (
+            <div className="transaction" key={index}>
+              <div className="expense-icon">{item.icon}</div>
+              <div className="expense-info">
+                <strong>{item.name}</strong>
+                <span>{item.person}</span>
+              </div>
+              <strong className="amount">
+                -{item.amount.toLocaleString()}원
+              </strong>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="goal">
+        <h3>🎯 우리의 저축 목표</h3>
+        <p>차곡차곡 모아서 행복한 미래 만들기!</p>
+        <div className="progress">
+          <div />
+        </div>
+        <span>목표 달성률 65% 💚</span>
+      </section>
+
+      <footer>🐶 우리 집 강아지와 🐱 우리 집 고양이의 행복한 가계부 ♡</footer>
+    </div>
+  );
+}
