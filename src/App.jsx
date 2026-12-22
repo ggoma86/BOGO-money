@@ -2,9 +2,9 @@ import React from 'react';
 
 export default function App() {
   const expenses = [
-    { icon: '☕', name: '카페 데이트', person: '🐶 남편', amount: 15000 },
+    { icon: '☕', name: '카페 데이트', person: '🐶 보상', amount: 15000 },
     { icon: '🛒', name: '장보기', person: '🐾 공동', amount: 48000 },
-    { icon: '🛍️', name: '쇼핑', person: '🐱 아내', amount: 30000 },
+    { icon: '🛍️', name: '쇼핑', person: '🐱 호야', amount: 30000 },
     { icon: '🚗', name: '주유비', person: '🐶 남편', amount: 60000 },
   ];
 
