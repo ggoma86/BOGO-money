@@ -1,12 +1,116 @@
-import React from 'react';
+
+import React, { useEffect, useState } from 'react';
+import { supabase } from './supabase.js';
 
 export default function App() {
+  const [session, setSession] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [loginLoading, setLoginLoading] = useState(false);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data, error }) => {
+      if (error) setError(error.message);
+      setSession(data?.session ?? null);
+      setLoading(false);
+    });
+
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      setSession(session);
+    });
+
+    return () => subscription.unsubscribe();
+  }, []);
+
+  const handleLogin = async () => {
+    setLoginLoading(true);
+    setError('');
+
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: 'google',
+      options: {
+        redirectTo: window.location.origin,
+      },
+    });
+
+    if (error) {
+      setError(error.message);
+      setLoginLoading(false);
+    }
+  };
+
+  const handleLogout = async () => {
+    const { error } = await supabase.auth.signOut();
+    if (error) setError(error.message);
+  };
+
   const expenses = [
     { icon: '☕', name: '카페 데이트', person: '🐶 보상', amount: 15000 },
     { icon: '🛒', name: '장보기', person: '🐾 공동', amount: 48000 },
     { icon: '🛍️', name: '쇼핑', person: '🐱 호야', amount: 30000 },
-    { icon: '🚗', name: '주유비', person: '🐶 남편', amount: 60000 },
+    { icon: '🚗', name: '주유비', person: '🐶 보상', amount: 60000 },
   ];
+
+  if (loading) {
+    return <div className="app">🐾 BOGO MONEY 불러오는 중...</div>;
+  }
+
+  if (!session) {
+    return (
+      <div className="app">
+        <header className="top">
+          <div>
+            <span className="logo">🐾 BOGO MONEY</span>
+            <p>우리의 작은 부자 생활 💚</p>
+          </div>
+          <div className="profile">🐶 🐱</div>
+        </header>
+
+        <section className="welcome">
+          <div>
+            <span>WELCOME TO OUR HOME 🏡</span>
+            <h1>우리 부부의<br />행복한 돈 관리! 💚</h1>
+            <p>보상과 호야의 특별한 가계부</p>
+          </div>
+          <div className="characters">🐶💕🐱</div>
+        </section>
+
+        <section className="balance" style={{ textAlign: 'center' }}>
+          <h2>BOGO MONEY 🐾</h2>
+          <p>우리 부부만의 가계부에 로그인해 주세요.</p>
+
+          <button
+            onClick={handleLogin}
+            disabled={loginLoading}
+            style={{
+              background: '#fff',
+              color: '#333',
+              border: '1px solid #ddd',
+              borderRadius: '14px',
+              padding: '15px 24px',
+              fontSize: '16px',
+              fontWeight: 'bold',
+              cursor: 'pointer',
+              marginTop: '20px',
+              width: '100%',
+            }}
+          >
+            {loginLoading ? '로그인 연결 중...' : '🔑 Google로 로그인'}
+          </button>
+
+          {error && (
+            <p style={{ color: 'crimson', marginTop: '15px' }}>
+              {error}
+            </p>
+          )}
+        </section>
+
+        <footer>🐶 보상과 🐱 호야의 행복한 가계부 ♡</footer>
+      </div>
+    );
+  }
 
   return (
     <div className="app">
@@ -91,6 +195,12 @@ export default function App() {
           <div />
         </div>
         <span>목표 달성률 65% 💚</span>
+      </section>
+
+      <section className="section">
+        <p>로그인 계정: {session.user?.email}</p>
+        <button onClick={handleLogout}>로그아웃</button>
+        {error && <p style={{ color: 'crimson' }}>{error}</p>}
       </section>
 
       <footer>🐶 우리 집 강아지와 🐱 우리 집 고양이의 행복한 가계부 ♡</footer>
